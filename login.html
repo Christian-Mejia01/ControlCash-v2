@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ControlCash - Iniciar Sesión</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <button class="back-arrow" onclick="goBack()">←</button>
+            <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <img src="assets/images/logo.png" alt="ControlCash" class="register-icon">
+                <h2>Inicio de sesión</h2>
+            </div>
+            
+            <div class="welcome-text">¡Bienvenido!</div>
+            <div class="login-subtitle">Gestiona tus finanzas<br>Inicia tu sesión en ControlCash</div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Correo Electrónico</label>
+                    <input type="email" id="loginEmail" name="email" placeholder="ejemplo@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="Introduce tu contraseña" required>
+                </div>
+                
+                <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                <a href="register.html" class="link-secondary">¿No tienes una cuenta?</a>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cargar nuestros scripts para MySQL -->
+    <script src="assets/js/mysql-client.js"></script>
+    <script src="assets/js/auth-simple-no-modules.js"></script>
+</body>
+</html>

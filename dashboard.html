@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ControlCash - Dashboard</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="dashboard">
+    <header class="header">
+        <h1>ControlCash</h1>
+        <div class="user-info">
+            <span id="userName">Usuario</span>
+            <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="dashboard-content">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Ingresos Totales</h3>
+                <div class="amount income" id="totalIncome">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <h3>Gastos Totales</h3>
+                <div class="amount expense" id="totalExpenses">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <h3>Balance</h3>
+                <div class="amount balance" id="balance">$0.00</div>
+            </div>
+        </div>
+
+        <section class="actions-section">
+            <h2>Acciones Rápidas</h2>
+            <div class="actions-grid">
+                <button class="action-btn" onclick="openModal('incomeModal')">Agregar Ingreso</button>
+                <button class="action-btn" onclick="openModal('expenseModal')">Agregar Gasto</button>
+                <button class="action-btn" onclick="generateReport()">Ver Reporte</button>
+                <button class="action-btn" onclick="setGoal()">Establecer Meta</button>
+            </div>
+        </section>
+
+        <section class="recent-transactions">
+            <h2>Transacciones Recientes</h2>
+            <div id="transactionsList">
+                <!-- Las transacciones se cargarán dinámicamente -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para agregar ingresos -->
+    <div id="incomeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('incomeModal')">&times;</span>
+            <h2>Agregar Ingreso</h2>
+            <form id="incomeForm">
+                <div class="form-group">
+                    <label for="incomeAmount">Cantidad</label>
+                    <input type="number" id="incomeAmount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="incomeDescription">Descripción</label>
+                    <input type="text" id="incomeDescription" placeholder="Ej: Salario, Freelance..." required>
+                </div>
+                <button type="submit" class="btn-primary">Agregar Ingreso</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para agregar gastos -->
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('expenseModal')">&times;</span>
+            <h2>Agregar Gasto</h2>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label for="expenseAmount">Cantidad</label>
+                    <input type="number" id="expenseAmount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="expenseDescription">Descripción</label>
+                    <input type="text" id="expenseDescription" placeholder="Ej: Comida, Transporte..." required>
+                </div>
+                <button type="submit" class="btn-primary">Agregar Gasto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cargar nuestros scripts para MySQL -->
+    <script src="assets/js/mysql-client.js"></script>
+    <script src="assets/js/dashboard-simple-no-modules.js"></script>
+</body>
+</html>

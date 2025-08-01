@@ -1,0 +1,35 @@
+{
+  "name": "ControlCash Environment",
+  "values": [
+    {
+      "key": "supabase_url",
+      "value": "https://tu-proyecto.supabase.co",
+      "enabled": true
+    },
+    {
+      "key": "supabase_anon_key",
+      "value": "tu-anon-key-completo",
+      "enabled": true
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "base_url",
+      "value": "{{supabase_url}}/rest/v1",
+      "enabled": true
+    },
+    {
+      "key": "auth_url",
+      "value": "{{supabase_url}}/auth/v1",
+      "enabled": true
+    }
+  ]
+}
